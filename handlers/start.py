@@ -22,7 +22,10 @@ def get_main_menu_keyboard(user_id: int = None) -> InlineKeyboardMarkup:
             InlineKeyboardButton(text="🔔 Напоминания", callback_data="settings"),
             InlineKeyboardButton(text="🎟️ Промокоды", callback_data="promo_menu")
         ],
-        [InlineKeyboardButton(text="ℹ️ Помощь", callback_data="help_main")]
+        [
+            InlineKeyboardButton(text="🆘 Поддержка", callback_data="help_support"),
+            InlineKeyboardButton(text="ℹ️ Помощь", callback_data="help_main")
+        ]
     ]
     
     if user_id == ADMIN_TELEGRAM_ID:
@@ -244,27 +247,7 @@ async def faq_promo(callback: CallbackQuery):
 
 
 # --- Поддержка ---
-@router.callback_query(F.data == "help_support")
-async def help_support(callback: CallbackQuery):
-    support_text = (
-        "📬 <b>Служба поддержки</b>\n\n"
-        "Мы всегда рады помочь!\n\n"
-        "🛠️ <b>Перед обращением:</b>\n"
-        "1. Проверьте <b>F.A.Q.</b> — возможно, ваш вопрос уже решён.\n"
-        "2. Убедитесь, что клиент обновлён и конфигурация активна.\n\n"
-        "📩 <b>Напишите нам:</b>\n"
-        "→ @nefrit_ast\n\n"
-        "🕒 Ответим в течение 24 часов.\n\n"
-        "💬 Пожалуйста, указывайте:\n"
-        "• Ваш Telegram ID (<code>{}</code>)\n"
-        "• Описание проблемы\n"
-        "• Скриншот ошибки (если есть)"
-    ).format(callback.from_user.id)
-    
-    kb = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="◀️ Назад", callback_data="help_main")]
-    ])
-    await callback.message.edit_text(support_text, reply_markup=kb, parse_mode=ParseMode.HTML)
+
 
 
 # --- Аккаунт ---

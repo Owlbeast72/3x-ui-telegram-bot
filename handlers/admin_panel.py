@@ -46,9 +46,10 @@ def get_admin_menu_keyboard() -> InlineKeyboardMarkup:
             InlineKeyboardButton(text="💾 Бэкап 3x-ui", callback_data="admin_backup")
         ],
         [
-            InlineKeyboardButton(text="📢 Объявление", callback_data="admin_broadcast"),
-            InlineKeyboardButton(text="⬅️ Назад в меню", callback_data="start_menu")
-        ]
+            InlineKeyboardButton(text="🛎️ Поддержка", callback_data="admin_support_dashboard"),
+            InlineKeyboardButton(text="📢 Объявление", callback_data="admin_broadcast")
+        ],
+        [InlineKeyboardButton(text="⬅️ Назад в меню", callback_data="start_menu")]
     ])
 
 
